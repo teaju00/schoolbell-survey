@@ -95,6 +95,23 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(q["options"]["1x2"]["priority"], 2)
         self.assertEqual(q["table"]["x"], 3)
 
+    def test_leading_numbers_removed(self):
+        spec = {"title": "t", "questions": [
+            {"type": "text", "title": t} for t in ("1. 이름", "2) 학년", "① 반", "(4) 번호", "Q5. 메모", "2026학년도 계획")]}
+        titles = [q["text"] for q in sorted(build_survey.build(spec)["questions"].values(), key=lambda q: q["priority"])]
+        self.assertEqual(titles, ["이름", "학년", "반", "번호", "메모", "2026학년도 계획"])
+        spec["keep_numbers"] = True
+        kept = [q["text"] for q in sorted(build_survey.build(spec)["questions"].values(), key=lambda q: q["priority"])]
+        self.assertEqual(kept[0], "1. 이름")
+
+    def test_weekday_letters(self):
+        s = build_survey.build({"title": "t", "questions": [{"type": "afterschool", "title": "강좌", "courses": [
+            {"name": "A", "times": [{"day": "일", "start": "09:00", "end": "10:00"},
+                                    {"day": "월요일", "start": "09:00", "end": "10:00"},
+                                    {"day": "토", "start": "09:00", "end": "10:00"}]}]}]})
+        o = next(iter(next(iter(s["questions"].values()))["options"].values()))
+        self.assertEqual([h["dayIndex"] for h in o["hours"]], [0, 1, 6])   # 학교종이 화면: 일, 월, 토
+
     def test_kst_time(self):
         s = build_survey.build({"title": "t", "open_at": "2026-11-30 16:32", "close_at": "2026-12-07 18:00",
                                 "questions": [{"type": "text", "title": "A"}]})

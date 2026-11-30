@@ -50,13 +50,17 @@
 
 | 항목 | 상태 |
 |---|---|
-| radio, checkbox, text 불러오기, 필수, 설명, 기타 입력칸 | 확인(2026-11-30, 19문항 설문 불러오기) |
-| 선택 응답 radio(`min_checked_option_cnt: 0`) | 확인 |
-| 조건부 문항 구조 | 내보내기에서 확인. 이 도구로 만든 조건부 문항 불러오기는 검증 중 |
+| radio, checkbox, text 불러오기, 필수, 설명, 기타 입력칸 | 확인(2026-11-30) |
+| 선택 응답 radio, text(`min_checked_option_cnt: 0`) | 확인 |
+| 이 도구로 만든 조건부 문항(dependency) 불러오기 | 확인(2026-11-30) |
+| signature, table-radio, table-text, table-checkbox, afterschool, 선착순 radio 불러오기 | 확인(2026-11-30, `tests/verify_spec.json`) |
+| `app_id` 없이 불러오기 | 확인: 없어도 된다 |
+| 문항 번호 | 학교종이가 스스로 붙인다. 조건부 문항은 번호 없이 센다. 제목에 번호를 넣으면 겹친다 |
+| table-checkbox(선착순 표) 필수(`min_checked_option_cnt: 1`) | 확인: 필수로 표시된다 |
+| table-radio 필수 | 안 된다: 숨은 행에 `min_checked_option_cnt` 를 넣어도 필수 표시가 없다 |
+| `dayIndex` | 확인: 0=일, 1=월, 6=토 |
+| afterschool `score` | 세목 금액을 더해 총비용으로 보여 준다 |
+| afterschool 미리보기 | 교사 계정에는 학년이 없어 "선택지가 없습니다" 가 뜬다(정상) |
 | 숨겨진 조건부 문항이 필수일 때 제출 가능 여부 | 검증 중 |
-| table-radio, table-text, table-checkbox, signature, afterschool, 선착순 radio 불러오기 | 검증 중(구조는 내보내기에서 확인) |
-| table-radio 행 필수(`radio.hidden` 에 `min_checked_option_cnt`) | 검증 중. 확인 전까지 명세 `required_rows` 는 실험용 |
-| `dayIndex` 와 요일 대응(0=일요일?) | 검증 중 |
-| `app_id` 없이 불러오기 | 검증 중 |
 
 검증 방법: `tests/verify_spec.json` 으로 시험 설문을 만들어 학교종이에 불러오고, 편집 화면과 미리보기를 확인한 뒤 다시 내보내 원본과 비교한다.

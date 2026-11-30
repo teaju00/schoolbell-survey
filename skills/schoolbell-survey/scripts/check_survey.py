@@ -8,6 +8,7 @@
 오류가 있으면 종료 코드 1. 표준 라이브러리만 쓴다.
 """
 import json
+import re
 import sys
 from collections import Counter
 
@@ -49,9 +50,16 @@ def check(d):
     if prios != list(range(len(qs))):
         warn.append("문항 priority 가 0부터 빈틈없이 이어지지 않습니다(학교종이는 priority 순으로 보여 줍니다).")
 
+    numbered = [q for q in qs.values() if q.get("type") != "radio.hidden"
+                and re.match(r"^\s*(?:[Qq]?\d{1,3}\s*[.)]|\(\d{1,3}\)|[①-⑳])", q.get("text", ""))]
+    if numbered:
+        warn.append(f"제목이 번호로 시작하는 문항이 {len(numbered)}개 있습니다. 학교종이가 번호를 붙이므로 "
+                    "'3. 1. 질문' 처럼 겹쳐 보입니다.")
     for q in qs.values():
         name = f"[{q.get('priority')}] {q.get('text', '')[:30]}"
         t = q.get("type")
+        if t == "radio.hidden" and q.get("min_checked_option_cnt"):
+            warn.append(f"{name}: 객관식 표의 행에 필수를 넣어도 학교종이는 필수로 처리하지 않습니다.")
         if t not in QTYPES:
             err.append(f"{name}: 모르는 문항 type {t!r}")
             continue

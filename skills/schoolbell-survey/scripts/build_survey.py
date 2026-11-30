@@ -10,6 +10,7 @@
 """
 import argparse
 import json
+import re
 import sys
 import time
 import uuid
@@ -23,6 +24,15 @@ ANSWER_TYPES = {"single", "multi", "text", "signature", "scale_table", "text_tab
 
 class SpecError(ValueError):
     pass
+
+
+# 학교종이는 문항 번호를 스스로 붙인다(조건부 문항은 번호 없이). 제목 앞 번호를 그대로 두면
+# "10. 13. 수강신청" 처럼 겹쳐 보이므로 기본으로 떼어 낸다. (2026-11-30 불러오기 화면에서 확인)
+LEADING_NUMBER = re.compile(r"^\s*(?:[Qq]?\d{1,3}\s*[.)]|\(\d{1,3}\)|[①-⑳]|[0-9]{1,3}번[.)]?)\s*")
+
+
+def strip_number(title):
+    return LEADING_NUMBER.sub("", title, count=1) or title
 
 
 def _uid():
@@ -189,9 +199,8 @@ class Builder:
             h = {"id": _uid(), "text": r, "type": "radio.hidden",
                  "dependency": {"id": q["id"], "conditions": []},
                  "max_checked_option_cnt": 1}
-            if src.get("required_rows"):
-                # 검증 전 실험 옵션: 행마다 필수 표시를 넣어 본다.
-                h["min_checked_option_cnt"] = 1
+            # 행마다 min_checked_option_cnt 를 넣어도 학교종이는 필수로 표시하지 않는다(2026-11-30 확인).
+            # 그래서 객관식 표는 언제나 선택 응답이다.
             h["options"] = opts
             hidden.append(h)
         return q, {}, hidden
@@ -273,6 +282,8 @@ class Builder:
                 raise SpecError(f"{n}번 문항: 모르는 type {kind!r}. 가능한 값: {sorted(ANSWER_TYPES)}")
             if not src.get("title"):
                 raise SpecError(f"{n}번 문항: title 이 없습니다.")
+            if not s.get("keep_numbers"):
+                src = dict(src, title=strip_number(src["title"]))
             made = getattr(self, kind)(src, n)
             q, ids = made[0], made[1]
             key = src.get("key", n)

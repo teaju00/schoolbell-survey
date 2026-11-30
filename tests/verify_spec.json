@@ -22,7 +22,7 @@
      "options": [{"text": "A반", "quota": 3}, {"text": "B반", "quota": 5}]},
     {"type": "signature", "title": "8. 서명 [확인] 서명 칸, 필수 표시"},
     {"type": "scale_table", "title": "9. 객관식 표(행 필수 실험) [확인] 필수 표시가 보이나요? 한 줄을 비우고 제출이 되나요?",
-     "columns": ["매우 그렇다", "그렇다", "아니다"], "rows": ["첫째 줄", "둘째 줄"], "required_rows": true},
+     "columns": ["매우 그렇다", "그렇다", "아니다"], "rows": ["첫째 줄", "둘째 줄"]},
     {"type": "scale_table", "title": "10. 객관식 표(기본) [확인] 3열 x 2행",
      "columns": ["좋음", "보통", "나쁨"], "rows": ["급식 맛", "급식 양"]},
     {"type": "text_table", "title": "11. 주관식 표 [확인] 2열 x 2행",
