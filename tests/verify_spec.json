@@ -1,0 +1,42 @@
+{
+  "title": "[형식 검증] schoolbell-survey 시험 설문",
+  "description": "학교종이 불러오기 형식을 확인하는 시험 설문입니다. 학생에게 배포하지 마세요.\n각 문항 제목의 [확인] 부분을 편집 화면과 미리보기에서 봐 주세요.",
+  "open_at": "2026-12-01 09:00",
+  "close_at": "2026-12-08 18:00",
+  "questions": [
+    {"key": "q1", "type": "single", "title": "1. 단수 응답 [확인] 필수 표시, 설명, 기타 입력칸",
+     "description": "이 설명이 보이면 문항 설명이 들어간 것입니다.",
+     "options": ["선택1", "선택2", "선택3"], "other": true},
+    {"type": "single", "title": "2. 조건부 단수 응답 [확인] 1번에서 선택1을 고를 때만 보임, 선택 응답",
+     "options": ["가", "나"], "required": false,
+     "show_if": {"question": "q1", "options": ["선택1"]}},
+    {"type": "text", "title": "3. 숨은 필수 주관식 [확인] 1번에서 선택2를 고를 때만 보임. 1번에 선택1을 고른 채로 제출이 되나요?",
+     "required": true, "show_if": {"question": "q1", "options": ["선택2"]}},
+    {"key": "q4", "type": "multi", "title": "4. 복수 응답 [확인] 최소 1개, 최대 2개",
+     "options": ["사과", "배", "포도", "귤"], "min": 1, "max": 2},
+    {"type": "text", "title": "5. 조건부 주관식 [확인] 4번에서 사과 또는 배를 고를 때 보임(조건 둘 중 하나)",
+     "required": false, "show_if": {"question": "q4", "options": ["사과", "배"]}},
+    {"type": "text", "title": "6. 선택 주관식 [확인] 필수 표시가 없어야 함", "required": false,
+     "description": "줄바꿈 확인 첫 줄\n줄바꿈 확인 둘째 줄"},
+    {"type": "single", "title": "7. 선착순 단수 응답 [확인] 보기마다 정원 3, 5",
+     "options": [{"text": "A반", "quota": 3}, {"text": "B반", "quota": 5}]},
+    {"type": "signature", "title": "8. 서명 [확인] 서명 칸, 필수 표시"},
+    {"type": "scale_table", "title": "9. 객관식 표(행 필수 실험) [확인] 필수 표시가 보이나요? 한 줄을 비우고 제출이 되나요?",
+     "columns": ["매우 그렇다", "그렇다", "아니다"], "rows": ["첫째 줄", "둘째 줄"], "required_rows": true},
+    {"type": "scale_table", "title": "10. 객관식 표(기본) [확인] 3열 x 2행",
+     "columns": ["좋음", "보통", "나쁨"], "rows": ["급식 맛", "급식 양"]},
+    {"type": "text_table", "title": "11. 주관식 표 [확인] 2열 x 2행",
+     "columns": ["잘한 점", "아쉬운 점"], "rows": ["1학기", "2학기"]},
+    {"type": "quota_table", "title": "12. 선착순 표 [확인] 칸마다 정원 2, 최대 1칸",
+     "columns": ["월", "수"], "rows": ["1교시", "2교시"], "quota": 2, "max": 1},
+    {"type": "afterschool", "title": "13. 수강신청 [확인] 강좌별 요일이 어떻게 보이나요? (아래 강좌 이름의 번호와 비교)",
+     "courses": [
+       {"name": "요일번호 0 확인 강좌", "grades": ["1학년"], "fees": {"재료비": 10000}, "quota": 10,
+        "times": [{"day": 0, "start": "09:00", "end": "10:00"}]},
+       {"name": "요일번호 1 확인 강좌", "grades": ["2학년"], "fees": {"수강료": 20000, "재료비": 5000}, "quota": 10,
+        "times": [{"day": 1, "start": "13:30", "end": "14:00"}]},
+       {"name": "요일번호 6 확인 강좌", "grades": ["3학년", "기타"], "quota": 5,
+        "times": [{"day": 6, "start": "15:00", "end": "16:00"}]}
+     ], "max": 2}
+  ]
+}

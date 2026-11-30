@@ -1,0 +1,20 @@
+{
+  "title": "2027학년도 1학기 방과후학교 수요 조사",
+  "description": "다음 학기 방과후학교 강좌를 정하기 위한 조사입니다. 3분이면 끝납니다.",
+  "open_at": "2027-02-02 09:00",
+  "close_at": "2027-02-09 18:00",
+  "questions": [
+    {"key": "join", "type": "single", "title": "1. 다음 학기에 방과후학교에 참여할 생각이 있나요?",
+     "options": ["예", "아니오", "아직 모르겠다"]},
+    {"type": "multi", "title": "2. 듣고 싶은 분야를 모두 고르세요.",
+     "options": ["코딩·로봇", "미술·공예", "음악", "체육", "교과 보충"], "other": true,
+     "show_if": {"question": "join", "options": ["예", "아직 모르겠다"]}},
+    {"type": "multi", "title": "3. 참여할 수 있는 요일을 모두 고르세요.", "options": ["월", "화", "수", "목", "금"],
+     "show_if": {"question": "join", "options": ["예", "아직 모르겠다"]}},
+    {"type": "scale_table", "title": "4. 지난 학기 방과후학교에 얼마나 만족했나요?",
+     "columns": ["매우 만족", "만족", "보통", "불만족"],
+     "rows": ["강좌 내용", "강사 수업", "시간대"]},
+    {"type": "text", "title": "5. 새로 생겼으면 하는 강좌나 건의 사항", "required": false,
+     "description": "없으면 비워 두세요."}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "name": "schoolbell-survey",
+  "owner": { "name": "teaju00" },
+  "metadata": { "description": "학교종이 설문 불러오기용 JSON 을 만드는 Claude 플러그인" },
+  "plugins": [
+    {
+      "name": "schoolbell-survey",
+      "source": "./",
+      "description": "학교종이(hiclass) 설문 JSON 생성: 새 설문 설계, 한글·워드·PDF·엑셀 설문지와 구글 폼·네이버 폼을 학교종이 설문으로 옮기기",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}
