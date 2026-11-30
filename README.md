@@ -13,21 +13,34 @@
 
 ## 1. 내 AI에 스킬 넣기
 
-파일은 [Releases](https://github.com/teaju00/schoolbell-survey/releases)에서 받습니다.
+ChatGPT와 Claude는 마켓플레이스에서 저장소를 추가하고, Gemini는 zip 파일 하나를 올립니다.
 
-| 쓰는 AI | 올리는 곳 | 받을 파일 |
+| 쓰는 AI | 넣는 곳 | 넣을 것 |
 |---|---|---|
-| Gemini | 맞춤설정 > 스킬 > 만들기 > 업로드 | `schoolbell-survey-gemini.zip` |
 | ChatGPT 앱 | 플러그인 > 마켓플레이스 추가 | 저장소 주소 `teaju00/schoolbell-survey` |
-| ChatGPT | 플러그인 > 스킬 > 추가 > 컴퓨터에서 업로드 | `schoolbell-survey.zip` |
-| ChatGPT(스킬 메뉴가 없을 때) | 프로젝트 만들기 | `schoolbell-survey-chatgpt-project.zip` |
-| Claude | 설정 > 기능 > 스킬 | `schoolbell-survey.zip` |
-| Claude Code | 플러그인 설치하기 | 파일 없이 명령어 두 줄 |
-| Gemini CLI | 스킬 폴더에 풀기 | `schoolbell-survey-gemini.zip` |
+| Claude 앱 | 플러그인 > 마켓플레이스 추가 | 저장소 주소 `teaju00/schoolbell-survey` |
+| Claude Code | 명령어로 추가하기 | 명령어 두 줄 |
+| Gemini | 맞춤설정 > 스킬 > 만들기 > 업로드 | [`schoolbell-survey.zip`](https://github.com/teaju00/schoolbell-survey/releases/latest) |
+
+### ChatGPT, Claude에 넣기
+
+1. 앱 왼쪽 메뉴에서 플러그인 화면을 엽니다.
+2. 마켓플레이스 추가를 누르고 저장소 주소 `teaju00/schoolbell-survey` 를 넣습니다. 주소 전체(`https://github.com/teaju00/schoolbell-survey`)를 넣어도 됩니다.
+3. 목록에 나온 schoolbell-survey 를 설치합니다.
+4. 대화에서 요청하면 AI가 알맞을 때 스킬을 씁니다.
+
+화면 언어에 따라 메뉴 이름이 영어(Plugins, Marketplace)로 보일 수 있습니다. 저장소에는 Codex 형식(`.agents/plugins/marketplace.json`, 루트 `plugin.json`)과 Claude 형식(`.claude-plugin/`) 목록이 함께 있습니다.
+
+Claude Code:
+
+```
+/plugin marketplace add teaju00/schoolbell-survey
+/plugin install schoolbell-survey@schoolbell-survey
+```
 
 ### Gemini에 넣기
 
-1. `schoolbell-survey-gemini.zip` 을 받습니다. 압축은 풀지 않습니다.
+1. [Releases](https://github.com/teaju00/schoolbell-survey/releases/latest)에서 `schoolbell-survey.zip` 을 받습니다. 압축은 풀지 않습니다.
 2. gemini.google.com 왼쪽 메뉴에서 맞춤설정을 누릅니다. 보이지 않으면 더보기를 먼저 누릅니다.
 3. 위쪽의 스킬을 누르고 만들기 > 업로드를 고릅니다.
 4. 받은 zip 파일을 고르고 내용을 확인한 뒤 만들기를 누릅니다.
@@ -35,32 +48,7 @@
 
 스킬은 웹(gemini.google.com)과 Mac 앱에서 올릴 수 있고 만 18세 이상만 쓸 수 있습니다. 학교 계정에서는 메뉴가 보이지 않을 수 있으니 개인 구글 계정으로 씁니다. Gemini 스킬 안의 프로그램은 인터넷에 접속하지 못하므로, 구글 폼을 옮길 때는 폼을 HTML 로 저장한 파일을 올립니다. ([Gemini 도움말](https://support.google.com/gemini/answer/17094296))
 
-### ChatGPT에 넣기
-
-ChatGPT 앱에서는 마켓플레이스로 바로 추가할 수 있습니다. 플러그인 화면에서 마켓플레이스를 추가하고 저장소 주소 `teaju00/schoolbell-survey`(또는 `https://github.com/teaju00/schoolbell-survey`)를 넣은 뒤, 목록에 나온 schoolbell-survey 를 설치합니다. Codex CLI 에서는 `codex plugin marketplace add teaju00/schoolbell-survey` 로 추가합니다. 저장소에는 Codex 형식(`.agents/plugins/marketplace.json`, 루트 `plugin.json`)과 Claude 형식(`.claude-plugin/`) 목록이 함께 있습니다.
-
-zip 파일로 올리려면 아래 순서를 따릅니다.
-
-1. `schoolbell-survey.zip` 을 받습니다. 압축은 풀지 않습니다.
-2. 왼쪽 메뉴에서 플러그인을 누르고 스킬 탭을 엽니다.
-3. 추가 > 컴퓨터에서 업로드를 고르고 받은 zip 파일을 올립니다.
-4. 검사가 끝나면 바로 쓸 수 있습니다. '검토 필요'가 뜨면 안내를 읽고 확인합니다.
-5. 대화에서 요청하면 ChatGPT가 알맞을 때 스킬을 씁니다.
-
-OpenAI 도움말에는 스킬을 쓸 수 있는 요금제가 Business, Enterprise, Edu 등으로 적혀 있습니다([ChatGPT 도움말](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)). 스킬 메뉴가 없으면 프로젝트로 씁니다. `schoolbell-survey-chatgpt-project.zip` 을 풀어 프로젝트 파일에 모두 올리고, 프로젝트 지침에 `지침.txt` 의 내용을 붙여 넣습니다. 화면 언어에 따라 메뉴 이름이 영어(Plugins, Skills)로 보일 수 있습니다.
-
-### Claude, Claude Code
-
-- Claude 앱, claude.ai: `schoolbell-survey.zip` 을 **설정 > 기능 > 스킬**에 올립니다. 코드 실행이 켜져 있어야 합니다.
-- Claude Code:
-
-  ```
-  /plugin marketplace add teaju00/schoolbell-survey
-  /plugin install schoolbell-survey@schoolbell-survey
-  ```
-
 AI는 프로그램을 실행해 JSON 파일을 만들고 검사합니다. 프로그램을 실행하지 못하는 환경이면 형식 문서대로 JSON을 직접 씁니다. 이때는 학교종이에 불러온 뒤 문항을 한 번 더 확인합니다.
-
 ## 2. AI에게 요청하기
 
 평소 말투로 부탁하면 됩니다. 파일이 있으면 함께 첨부하고 온라인 설문은 응답 링크를 붙입니다.
@@ -146,7 +134,7 @@ python scripts/survey_to_spec.py 내보낸설문.json 명세.json               
 
 ```
 python -X utf8 -m unittest discover -s tests -v
-python tools/build_release.py     # Release zip 세 개
+python tools/build_release.py     # Release zip(Gemini 업로드용)
 python tools/build_guide.py       # docs/guide/guide.html(kami 서식) -> 사용 가이드 PDF
 ```
 
