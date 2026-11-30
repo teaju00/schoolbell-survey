@@ -1,0 +1,12 @@
+{
+  "name": "schoolbell-survey",
+  "interface": { "displayName": "schoolbell-survey 학교종이 설문" },
+  "plugins": [
+    {
+      "name": "schoolbell-survey",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

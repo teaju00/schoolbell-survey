@@ -448,6 +448,8 @@
   .chapter-num { break-after: avoid; }
   td, th, .cover-sub, p, li { word-break: keep-all; }
   .cover-meta .foot-note { max-width: 120mm; }
+  a { color: var(--brand); text-decoration: none; border-bottom: 0.5pt solid currentColor; }
+  .cover-meta a, .foot-note a { color: inherit; }
   td code { white-space: nowrap; }
   .step { break-inside: avoid; }
   .foot-note { margin-top: 14pt; padding-top: 6pt; border-top: 0.6pt solid #d9d5c7; font-size: 8.5pt; color: var(--muted, #6b6a64); }
@@ -463,9 +465,9 @@
   </div>
   <div class="cover-meta">
     <strong>schoolbell-survey</strong><br>
-    버전 0.1.1  ·  2026.12<br>
-    github.com/teaju00/schoolbell-survey
-    <p class="foot-note">schoolbell-survey 는 학교종이 공식 도구가 아닙니다. 학교종이에서 내보낸 실제 파일과 불러오기 결과(2026-11-30)를 바탕으로 만들었습니다. 문의와 제안: <code>github.com/teaju00/schoolbell-survey</code> 의 Issues</p>
+    버전 0.1.2  ·  2026.12<br>
+    <a href="https://github.com/teaju00/schoolbell-survey">github.com/teaju00/schoolbell-survey</a>
+    <p class="foot-note">schoolbell-survey 는 학교종이 공식 도구가 아닙니다. 학교종이에서 내보낸 실제 파일과 불러오기 결과(2026-11-30)를 바탕으로 만들었습니다. 문의와 제안: <a href="https://github.com/teaju00/schoolbell-survey/issues">github.com/teaju00/schoolbell-survey/issues</a></p>
   </div>
 </section>
 
@@ -481,11 +483,12 @@
     <li><strong>기존 설문 고치기</strong>: 학교종이에서 내보낸 설문 파일을 고쳐 다시 만듭니다.</li>
   </ul>
   <h2>2. 내 AI에 스킬 넣기</h2>
-  <p>이 도구는 AI가 읽는 지침서(스킬)와 작은 프로그램 몇 개로 되어 있습니다. Gemini, ChatGPT, Claude 모두 스킬 파일을 올려 두면 씁니다. 파일은 GitHub 저장소 <code>github.com/teaju00/schoolbell-survey</code> 의 Releases 에서 받습니다.</p>
+  <p>이 도구는 AI가 읽는 지침서(스킬)와 작은 프로그램 몇 개로 되어 있습니다. Gemini, ChatGPT, Claude 모두 스킬 파일을 올려 두면 씁니다. 파일은 GitHub 저장소 <a href="https://github.com/teaju00/schoolbell-survey">github.com/teaju00/schoolbell-survey</a> 의 <a href="https://github.com/teaju00/schoolbell-survey/releases/latest">Releases</a> 에서 받습니다.</p>
   <table>
     <thead><tr><th>쓰는 AI</th><th>올리는 곳</th><th>받을 파일</th></tr></thead>
     <tbody>
       <tr><td>Gemini</td><td>맞춤설정 &gt; 스킬 &gt; 만들기 &gt; 업로드</td><td><code>schoolbell-survey-gemini.zip</code></td></tr>
+      <tr><td>ChatGPT 앱</td><td>플러그인 &gt; 마켓플레이스 추가</td><td>저장소 주소 <code>teaju00/schoolbell-survey</code></td></tr>
       <tr><td>ChatGPT</td><td>플러그인 &gt; 스킬 &gt; 추가 &gt; 컴퓨터에서 업로드</td><td><code>schoolbell-survey.zip</code></td></tr>
       <tr><td>ChatGPT(스킬 메뉴가 없을 때)</td><td>프로젝트 만들기</td><td><code>schoolbell-survey-chatgpt-project.zip</code></td></tr>
       <tr><td>Claude</td><td>설정 &gt; 기능 &gt; 스킬</td><td><code>schoolbell-survey.zip</code></td></tr>
@@ -495,13 +498,14 @@
   <h3>Gemini에 넣기</h3>
   <ol>
     <li><code>schoolbell-survey-gemini.zip</code> 을 받습니다. 압축은 풀지 않습니다.</li>
-    <li><code>gemini.google.com</code> 왼쪽 메뉴에서 맞춤설정을 누릅니다. 보이지 않으면 더보기를 먼저 누릅니다.</li>
+    <li><a href="https://gemini.google.com">gemini.google.com</a> 왼쪽 메뉴에서 맞춤설정을 누릅니다. 보이지 않으면 더보기를 먼저 누릅니다.</li>
     <li>위쪽의 스킬을 누르고 만들기 &gt; 업로드를 고릅니다.</li>
     <li>받은 zip 파일을 고르고 내용을 확인한 뒤 만들기를 누릅니다.</li>
     <li>대화창에 / 를 입력해 schoolbell-survey 를 고릅니다. 고르지 않아도 알맞은 요청이면 Gemini가 스스로 씁니다.</li>
   </ol>
-  <p>스킬은 웹(<code>gemini.google.com</code>)과 Mac 앱에서 올릴 수 있고 만 18세 이상만 쓸 수 있습니다. 학교 계정에서는 메뉴가 보이지 않을 수 있으니 개인 구글 계정으로 씁니다. Gemini 스킬 안의 프로그램은 인터넷에 접속하지 못하므로, 구글 폼을 옮길 때는 폼을 HTML 로 저장한 파일을 올립니다.</p>
+  <p>스킬은 웹(<a href="https://gemini.google.com">gemini.google.com</a>)과 Mac 앱에서 올릴 수 있고 만 18세 이상만 쓸 수 있습니다. 학교 계정에서는 메뉴가 보이지 않을 수 있으니 개인 구글 계정으로 씁니다. Gemini 스킬 안의 프로그램은 인터넷에 접속하지 못하므로, 구글 폼을 옮길 때는 폼을 HTML 로 저장한 파일을 올립니다.</p>
   <h3>ChatGPT에 넣기</h3>
+  <p>ChatGPT 앱에서는 마켓플레이스로 바로 추가할 수 있습니다. 플러그인 화면에서 마켓플레이스를 추가하고 저장소 주소 <code>teaju00/schoolbell-survey</code>(또는 <a href="https://github.com/teaju00/schoolbell-survey">https://github.com/teaju00/schoolbell-survey</a>)를 넣은 뒤, 목록에 나온 schoolbell-survey 를 설치합니다. zip 파일로 올리려면 아래 순서를 따릅니다.</p>
   <ol>
     <li><code>schoolbell-survey.zip</code> 을 받습니다. 압축은 풀지 않습니다.</li>
     <li>왼쪽 메뉴에서 플러그인을 누르고 스킬 탭을 엽니다.</li>
@@ -509,7 +513,7 @@
     <li>검사가 끝나면 바로 쓸 수 있습니다. '검토 필요'가 뜨면 안내를 읽고 확인합니다.</li>
     <li>대화에서 요청하면 ChatGPT가 알맞을 때 스킬을 씁니다.</li>
   </ol>
-  <p>OpenAI 도움말에는 스킬을 쓸 수 있는 요금제가 Business, Enterprise, Edu 등으로 적혀 있습니다. 스킬 메뉴가 없으면 프로젝트로 씁니다. <code>schoolbell-survey-chatgpt-project.zip</code> 을 풀어 프로젝트 파일에 모두 올리고, 프로젝트 지침에 '<code>지침.txt</code>' 의 내용을 붙여 넣습니다. 화면 언어에 따라 메뉴 이름이 영어(Plugins, Skills)로 보일 수 있습니다.</p>
+  <p><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt">OpenAI 도움말</a>에는 스킬을 쓸 수 있는 요금제가 Business, Enterprise, Edu 등으로 적혀 있습니다. 스킬 메뉴가 없으면 프로젝트로 씁니다. <code>schoolbell-survey-chatgpt-project.zip</code> 을 풀어 프로젝트 파일에 모두 올리고, 프로젝트 지침에 '<code>지침.txt</code>' 의 내용을 붙여 넣습니다. 화면 언어에 따라 메뉴 이름이 영어(Plugins, Skills)로 보일 수 있습니다.</p>
   <p>AI는 프로그램을 실행해 JSON 파일을 만들고 검사합니다. 프로그램을 실행하지 못하는 환경이면 형식 문서대로 JSON을 직접 씁니다. 이때는 학교종이에 불러온 뒤 문항을 한 번 더 확인합니다.</p>
   <p>Claude Code에서는 <code>/plugin marketplace add teaju00/schoolbell-survey</code> 다음에 <code>/plugin install schoolbell-survey@schoolbell-survey</code> 를 입력합니다.</p>
 </section>
@@ -521,7 +525,7 @@
   <ul>
     <li>"학부모 상담 주간 신청 설문을 학교종이용으로 만들어 줘. 월요일과 수요일 15시, 16시, 시간마다 1명."</li>
     <li>"이 가정통신문(hwpx)의 회신 설문을 학교종이 설문으로 옮겨 줘."</li>
-    <li>"이 구글 폼을 학교종이로 옮겨 줘. https://docs.google.com/forms/d/e/…/viewform"</li>
+    <li>"이 구글 폼을 학교종이로 옮겨 줘." (뒤에 구글 폼 응답 링크를 붙여 넣기)</li>
     <li>"이 학교종이 설문에서 3번 보기에 '기타'를 넣어서 다시 만들어 줘." (내보낸 JSON 첨부)</li>
   </ul>
   <p>AI가 문항 목록을 보여 주고 JSON 파일을 만들어 줍니다. 원본과 달라진 점(바꾼 형식, 뺀 문항)도 함께 알려 줍니다. 만들어 준 파일을 내려받아 둡니다.</p>

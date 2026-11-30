@@ -1,6 +1,6 @@
 {
   "name": "schoolbell-survey",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "학교종이(hiclass) 설문 불러오기용 JSON 을 만든다. 새 설문 설계, 한글(hwpx)·워드·PDF·엑셀 설문지, 구글 폼, 네이버 폼, 기존 학교종이 설문을 옮긴다.",
   "author": { "name": "teaju00" },
   "repository": "https://github.com/teaju00/schoolbell-survey",

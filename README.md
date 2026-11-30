@@ -18,6 +18,7 @@
 | 쓰는 AI | 올리는 곳 | 받을 파일 |
 |---|---|---|
 | Gemini | 맞춤설정 > 스킬 > 만들기 > 업로드 | `schoolbell-survey-gemini.zip` |
+| ChatGPT 앱 | 플러그인 > 마켓플레이스 추가 | 저장소 주소 `teaju00/schoolbell-survey` |
 | ChatGPT | 플러그인 > 스킬 > 추가 > 컴퓨터에서 업로드 | `schoolbell-survey.zip` |
 | ChatGPT(스킬 메뉴가 없을 때) | 프로젝트 만들기 | `schoolbell-survey-chatgpt-project.zip` |
 | Claude | 설정 > 기능 > 스킬 | `schoolbell-survey.zip` |
@@ -35,6 +36,10 @@
 스킬은 웹(gemini.google.com)과 Mac 앱에서 올릴 수 있고 만 18세 이상만 쓸 수 있습니다. 학교 계정에서는 메뉴가 보이지 않을 수 있으니 개인 구글 계정으로 씁니다. Gemini 스킬 안의 프로그램은 인터넷에 접속하지 못하므로, 구글 폼을 옮길 때는 폼을 HTML 로 저장한 파일을 올립니다. ([Gemini 도움말](https://support.google.com/gemini/answer/17094296))
 
 ### ChatGPT에 넣기
+
+ChatGPT 앱에서는 마켓플레이스로 바로 추가할 수 있습니다. 플러그인 화면에서 마켓플레이스를 추가하고 저장소 주소 `teaju00/schoolbell-survey`(또는 `https://github.com/teaju00/schoolbell-survey`)를 넣은 뒤, 목록에 나온 schoolbell-survey 를 설치합니다. Codex CLI 에서는 `codex plugin marketplace add teaju00/schoolbell-survey` 로 추가합니다. 저장소에는 Codex 형식(`.agents/plugins/marketplace.json`, 루트 `plugin.json`)과 Claude 형식(`.claude-plugin/`) 목록이 함께 있습니다.
+
+zip 파일로 올리려면 아래 순서를 따릅니다.
 
 1. `schoolbell-survey.zip` 을 받습니다. 압축은 풀지 않습니다.
 2. 왼쪽 메뉴에서 플러그인을 누르고 스킬 탭을 엽니다.
@@ -62,7 +67,7 @@ AI는 프로그램을 실행해 JSON 파일을 만들고 검사합니다. 프로
 
 - "학부모 상담 주간 신청 설문을 학교종이용으로 만들어 줘. 월요일과 수요일 15시, 16시, 시간마다 1명."
 - "이 가정통신문(hwpx)의 회신 설문을 학교종이 설문으로 옮겨 줘."
-- "이 구글 폼을 학교종이로 옮겨 줘. https://docs.google.com/forms/d/e/…/viewform"
+- "이 구글 폼을 학교종이로 옮겨 줘." (뒤에 구글 폼 응답 링크를 붙여 넣기)
 - "이 학교종이 설문에서 3번 보기에 '기타'를 넣어서 다시 만들어 줘." (내보낸 JSON 첨부)
 
 AI가 문항 목록을 보여 주고 JSON 파일을 만들어 줍니다. 원본과 달라진 점(바꾼 형식, 뺀 문항)도 함께 알려 줍니다.
