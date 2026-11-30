@@ -6,8 +6,8 @@
 
 | 키 | 값 | 비고 |
 |---|---|---|
-| `type` | `"default,open_at"` + 필요하면 `,advanced`, `,afterschool` | 내보내기에서는 설문 설정에 따라 붙는다. 이 도구는 표, 선착순, 수강신청 문항이 있으면 `advanced`, 수강신청이 있으면 `afterschool` 을 붙인다 |
-| `open_at`, `close_at` | 밀리초 유닉스 시각 | 한국 시각으로 계산 |
+| `type` | `"default,open_at"` + 필요하면 `,advanced`, `,afterschool` | 이 도구는 표, 선착순, 수강신청 문항이 있으면 `advanced`, 수강신청이 있으면 `afterschool` 을 붙인다. 불러온 뒤 다시 내보내면 `"default,open_at"` 만 남는다(문항은 그대로 동작) |
+| `open_at`, `close_at` | 밀리초 유닉스 시각 | **불러오기 때 무시된다.** 학교종이가 불러온 시각 ~ 7일 뒤 18:00 으로 새로 정한다. 게시 전에 직접 맞춘다 |
 | `title` | 문자열 | |
 | `description`, `showDescription` | 문자열, `true` | 설문 안내문 |
 | `anonymous` | `true` | 익명 설문일 때만 있다 |
@@ -61,6 +61,7 @@
 | `dayIndex` | 확인: 0=일, 1=월, 6=토 |
 | afterschool `score` | 세목 금액을 더해 총비용으로 보여 준다 |
 | afterschool 미리보기 | 교사 계정에는 학년이 없어 "선택지가 없습니다" 가 뜬다(정상) |
-| 숨겨진 조건부 문항이 필수일 때 제출 가능 여부 | 검증 중 |
+| 숨겨진 조건부 문항이 필수일 때 | 확인: 숨겨져 있으면 답하지 않아도 제출된다. 조건부 문항을 필수로 둬도 된다 |
+| 불러온 뒤 다시 내보내기 | 확인: 문항, 보기, 조건, id 가 글자 그대로 남는다. 바뀌는 것은 맨 위 `type`, `open_at`, `close_at`, 그리고 `afterschool_possible_tags` 가 빠지는 것뿐 |
 
-검증 방법: `tests/verify_spec.json` 으로 시험 설문을 만들어 학교종이에 불러오고, 편집 화면과 미리보기를 확인한 뒤 다시 내보내 원본과 비교한다.
+검증 방법: `tests/verify_spec.json` 으로 시험 설문을 만들어 학교종이에 불러오고, 편집 화면과 미리보기를 확인한 뒤 다시 내보내 원본과 비교한다(2026-11-30 결과: `tests/fixtures/verify_reexport.json`).

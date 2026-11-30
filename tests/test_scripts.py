@@ -139,6 +139,19 @@ class ExportFixtureTest(unittest.TestCase):
         self.assertEqual([x[4] for x in a], [x[4] for x in b])
 
 
+class ReexportTest(unittest.TestCase):
+    """verify_spec.json 으로 만든 설문을 학교종이에 불러온 뒤 다시 내보낸 파일(2026-11-30)."""
+
+    def test_reexport_matches_build_shape(self):
+        reexport = load(os.path.join(FIX, "verify_reexport.json"))
+        self.assertEqual(check_survey.check(reexport)[0], [])
+        spec = load(os.path.join(ROOT, "tests", "verify_spec.json"))
+        spec["keep_numbers"] = True          # 시험 설문은 번호 붙은 제목으로 불러왔다
+        built = build_survey.build(spec)
+        a, b = shape(built), shape(reexport)
+        self.assertEqual([x[:3] + x[4:] for x in a], [x[:3] + x[4:] for x in b])
+
+
 class GoogleFormTest(unittest.TestCase):
     def test_convert_synthetic(self):
         with open(os.path.join(FIX, "google_form_sample.html"), encoding="utf-8") as f:
