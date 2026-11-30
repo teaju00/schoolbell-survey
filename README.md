@@ -11,6 +11,8 @@
 
 > 학교종이 공식 도구가 아닙니다. 학교종이에서 내보낸 실제 파일을 보고 형식을 정리했습니다. 확인된 범위는 [형식 문서](skills/schoolbell-survey/references/hakgyojong-format.md)의 '검증 상태'에 적어 두었습니다.
 
+**처음이면 [사용 가이드(PDF, 4쪽)](docs/schoolbell-survey-guide.pdf)를 먼저 보세요.** 설치, 요청하는 법, 학교종이에 불러오는 화면 순서, 불러온 뒤 확인할 것을 담았습니다.
+
 ## 설치
 
 ### Claude Code (터미널, VS Code)
