@@ -451,6 +451,7 @@
   a { color: var(--brand); text-decoration: none; border-bottom: 0.5pt solid currentColor; }
   .cover-meta a, .foot-note a { color: inherit; }
   td code { white-space: nowrap; }
+  td:first-child { white-space: nowrap; }
   .step { break-inside: avoid; }
   .foot-note { margin-top: 14pt; padding-top: 6pt; border-top: 0.6pt solid #d9d5c7; font-size: 8.5pt; color: var(--muted, #6b6a64); }
 </style>
@@ -487,20 +488,26 @@
   <table>
     <thead><tr><th>쓰는 AI</th><th>넣는 곳</th><th>넣을 것</th></tr></thead>
     <tbody>
-      <tr><td>ChatGPT 앱</td><td>플러그인 &gt; 마켓플레이스 추가</td><td>저장소 주소 <code>teaju00/schoolbell-survey</code></td></tr>
-      <tr><td>Claude 앱</td><td>플러그인 &gt; 마켓플레이스 추가</td><td>저장소 주소 <code>teaju00/schoolbell-survey</code></td></tr>
+      <tr><td>ChatGPT 앱</td><td>플러그인 &gt; 마켓플레이스 추가 &gt; 설치</td><td>저장소 주소 <code>teaju00/schoolbell-survey</code></td></tr>
+      <tr><td>Claude 앱</td><td>설정 &gt; 플러그인 &gt; 플러그인 탐색 &gt; 마켓플레이스 추가 &gt; 설치</td><td>저장소 주소 <code>teaju00/schoolbell-survey</code></td></tr>
       <tr><td>Claude Code</td><td>명령어로 추가하기</td><td>명령어 두 줄</td></tr>
       <tr><td>Gemini</td><td>맞춤설정 &gt; 스킬 &gt; 만들기 &gt; 업로드</td><td><code>schoolbell-survey.zip</code></td></tr>
     </tbody>
   </table>
-  <h3>ChatGPT, Claude에 넣기</h3>
+  <h3>ChatGPT에 넣기</h3>
   <ol>
     <li>앱 왼쪽 메뉴에서 플러그인 화면을 엽니다.</li>
     <li>마켓플레이스 추가를 누르고 저장소 주소 <code>teaju00/schoolbell-survey</code> 를 넣습니다. 주소 전체(<a href="https://github.com/teaju00/schoolbell-survey">https://github.com/teaju00/schoolbell-survey</a>)를 넣어도 됩니다.</li>
-    <li>목록에 나온 schoolbell-survey 를 설치합니다.</li>
-    <li>대화에서 요청하면 AI가 알맞을 때 스킬을 씁니다.</li>
+    <li>목록에 나온 schoolbell-survey 에서 설치(또는 이 컴퓨터에 추가)를 한 번 더 누릅니다. 마켓플레이스를 추가하기만 해서는 설치되지 않습니다.</li>
   </ol>
-  <p>화면 언어에 따라 메뉴 이름이 영어(Plugins, Marketplace)로 보일 수 있습니다. Claude Code에서는 <code>/plugin marketplace add teaju00/schoolbell-survey</code> 다음에 <code>/plugin install schoolbell-survey@schoolbell-survey</code> 를 입력합니다.</p>
+  <h3>Claude에 넣기</h3>
+  <ol>
+    <li>설정 &gt; 플러그인을 엽니다.</li>
+    <li>화면 맨 아래의 플러그인 탐색을 누릅니다.</li>
+    <li>마켓플레이스 추가를 누르고 저장소 주소 <code>teaju00/schoolbell-survey</code> 를 넣습니다.</li>
+    <li>목록에 나온 schoolbell-survey 에서 설치(또는 이 컴퓨터에 추가)를 한 번 더 누릅니다.</li>
+  </ol>
+  <p>설치한 뒤에는 대화에서 요청하면 AI가 알맞을 때 스킬을 씁니다. 화면 언어에 따라 메뉴 이름이 영어(Plugins, Marketplace)로 보일 수 있습니다. Claude Code에서는 <code>/plugin marketplace add teaju00/schoolbell-survey</code> 다음에 <code>/plugin install schoolbell-survey@schoolbell-survey</code> 를 입력합니다.</p>
   <h3>Gemini에 넣기</h3>
   <ol>
     <li><a href="https://github.com/teaju00/schoolbell-survey/releases/latest">Releases</a> 에서 <code>schoolbell-survey.zip</code> 을 받습니다. 압축은 풀지 않습니다.</li>

@@ -17,20 +17,25 @@ ChatGPT와 Claude는 마켓플레이스에서 저장소를 추가하고, Gemini�
 
 | 쓰는 AI | 넣는 곳 | 넣을 것 |
 |---|---|---|
-| ChatGPT 앱 | 플러그인 > 마켓플레이스 추가 | 저장소 주소 `teaju00/schoolbell-survey` |
-| Claude 앱 | 플러그인 > 마켓플레이스 추가 | 저장소 주소 `teaju00/schoolbell-survey` |
+| ChatGPT 앱 | 플러그인 > 마켓플레이스 추가 > 설치 | 저장소 주소 `teaju00/schoolbell-survey` |
+| Claude 앱 | 설정 > 플러그인 > 플러그인 탐색 > 마켓플레이스 추가 > 설치 | 저장소 주소 `teaju00/schoolbell-survey` |
 | Claude Code | 명령어로 추가하기 | 명령어 두 줄 |
 | Gemini | 맞춤설정 > 스킬 > 만들기 > 업로드 | [`schoolbell-survey.zip`](https://github.com/teaju00/schoolbell-survey/releases/latest) |
 
-### ChatGPT, Claude에 넣기
+### ChatGPT에 넣기
 
 1. 앱 왼쪽 메뉴에서 플러그인 화면을 엽니다.
 2. 마켓플레이스 추가를 누르고 저장소 주소 `teaju00/schoolbell-survey` 를 넣습니다. 주소 전체(`https://github.com/teaju00/schoolbell-survey`)를 넣어도 됩니다.
-3. 목록에 나온 schoolbell-survey 를 설치합니다.
-4. 대화에서 요청하면 AI가 알맞을 때 스킬을 씁니다.
+3. 목록에 나온 schoolbell-survey 에서 설치(또는 이 컴퓨터에 추가)를 한 번 더 누릅니다. 마켓플레이스를 추가하기만 해서는 설치되지 않습니다.
 
-화면 언어에 따라 메뉴 이름이 영어(Plugins, Marketplace)로 보일 수 있습니다. 저장소에는 Codex 형식(`.agents/plugins/marketplace.json`, 루트 `plugin.json`)과 Claude 형식(`.claude-plugin/`) 목록이 함께 있습니다.
+### Claude에 넣기
 
+1. 설정 > 플러그인을 엽니다.
+2. 화면 맨 아래의 플러그인 탐색을 누릅니다.
+3. 마켓플레이스 추가를 누르고 저장소 주소 `teaju00/schoolbell-survey` 를 넣습니다.
+4. 목록에 나온 schoolbell-survey 에서 설치(또는 이 컴퓨터에 추가)를 한 번 더 누릅니다.
+
+설치한 뒤에는 대화에서 요청하면 AI가 알맞을 때 스킬을 씁니다. 화면 언어에 따라 메뉴 이름이 영어(Plugins, Marketplace)로 보일 수 있습니다. 저장소에는 Codex 형식(`.agents/plugins/marketplace.json`, 루트 `plugin.json`)과 Claude 형식(`.claude-plugin/`) 목록이 함께 있습니다.
 Claude Code:
 
 ```
